@@ -15,6 +15,11 @@ def test_product_types(phone):
     assert isinstance(phone.quantity, int)
 
 
+def test_product_with_zero_quantity():
+    with pytest.raises(ValueError, match="^Товар с нулевым количеством не может быть добавлен$"):
+        Product("Чай", "Чёрный", 100.0, 0)
+
+
 def test_price_is_private(phone):
     with pytest.raises(AttributeError):
         phone.__price

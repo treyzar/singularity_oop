@@ -19,6 +19,15 @@ def test_category_without_products():
     assert Category.product_count == 0
 
 
+def test_middle_price(smartphones):
+    assert smartphones.middle_price() == 120500.0
+
+
+def test_middle_price_of_empty_category():
+    category = Category("Пусто", "Тут пока ничего нет")
+    assert category.middle_price() == 0
+
+
 def test_category_count(smartphones, tv):
     assert Category.category_count == 1
     Category("Телевизоры", "Большие экраны", [tv])
