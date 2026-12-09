@@ -1,23 +1,25 @@
 from typing import Any
 
+from src.base_product import BaseProduct
+from src.creation_log_mixin import CreationLogMixin
 
-class Product:
+
+class Product(BaseProduct, CreationLogMixin):
     """Товар магазина."""
 
-    name: str
-    description: str
-    quantity: int
+    _repr_fields: tuple[str, ...] = ("name", "description", "price", "quantity")
 
     def __init__(self, name: str, description: str, price: float, quantity: int) -> None:
         self.name = name
         self.description = description
         self.__price = price
         self.quantity = quantity
+        super().__init__()
 
     def __str__(self) -> str:
         return f"{self.name}, {self.price} руб. Остаток: {self.quantity} шт."
 
-    def __add__(self, other: "Product") -> float:
+    def __add__(self, other: BaseProduct) -> float:
         """Общая стоимость двух товаров на складе."""
         if type(self) is not type(other):
             raise TypeError("Можно складывать только товары одного класса")

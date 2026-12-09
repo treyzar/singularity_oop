@@ -51,6 +51,12 @@
 а пул-реквесты направляю в `develop`. Для этой работы создал `feature/inheritance`.
 Код предыдущих заданий перенёс в неё, поскольку их пул-реквесты ещё открыты.
 
+## Домашняя работа 16.2
+
+- В `BaseProduct` описал общие поля товара и абстрактные методы для чтения цены, вывода и сложения запасов.
+- Добавил в `Product` миксин `CreationLogMixin`. При создании товара он печатает имя класса и параметры через `repr()`.
+- `Smartphone` и `LawnGrass` по-прежнему напрямую наследуются от `Product`. При создании они также выводят свои поля.
+
 ## Установка
 
 ```bash
@@ -67,11 +73,11 @@ poetry run python -m src.utils
 ## Тесты
 
 ```bash
-poetry run pytest --cov=src --cov-report=html --cov-report=xml
+poetry run pytest tests --cov=src --cov-report=term-missing --cov-report=xml
 ```
 
-Я проверил все 69 тестов. Покрытие составило 97,48%, у классов товаров и категории 100%.
-Отчёты сохранил в [htmlcov/index.html](htmlcov/index.html) и [coverage.xml](coverage.xml).
+Для 16.2 прошли все 74 теста. Покрытие составило 96%. Текущий отчёт храню в [coverage.xml](coverage.xml).
+HTML-отчёт для 16.1 доступен в [htmlcov/index.html](htmlcov/index.html).
 
 ## Линтеры
 
